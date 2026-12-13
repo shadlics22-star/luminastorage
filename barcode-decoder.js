@@ -122,5 +122,14 @@
     return null;
   }
 
-  window.LuminaEANDecoder = Object.freeze({ decode, checksumOk, version: '1.0.0' });
+  function decodeCanvas(source) {
+    if (!source || !source.width || !source.height) return null;
+    const proxy = document.createElement('canvas');
+    proxy.width = source.width; proxy.height = source.height;
+    proxy.getContext('2d').drawImage(source, 0, 0);
+    Object.defineProperty(proxy, 'videoWidth', { get: () => proxy.width });
+    Object.defineProperty(proxy, 'videoHeight', { get: () => proxy.height });
+    return decode(proxy);
+  }
+  window.LuminaEANDecoder = Object.freeze({ decode, decodeCanvas, checksumOk, version: '1.1.0' });
 })();
