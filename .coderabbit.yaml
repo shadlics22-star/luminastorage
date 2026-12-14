@@ -1,0 +1,7 @@
+# Configuração do CodeRabbit para o Lumina – Smart Storage.
+# Revisões em português brasileiro, perfil equilibrado (padrão).
+language: pt-BR
+reviews:
+  profile: chill
+  path_filters:
+    - "!gsap.min.js"
